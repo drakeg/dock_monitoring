@@ -2,7 +2,7 @@
 
 | Priority | Task | Acceptance |
 |---|---|---|
-| P0 | Backup metrics reliability | Readable metrics and opt-in alerts; regression checks pass |
+| P0 | Backup alert-rule regression | Verify firing, delays, opt-in and resolution with promtool |
 | P0 | Isolated recovery drill | Restore database dumps and representative volumes without production writes |
 | P0 | Alert delivery | Verify firing and resolution through configured receiver |
 | P1 | First-run onboarding | Document secure administrator setup for each upstream service and test fresh install |
