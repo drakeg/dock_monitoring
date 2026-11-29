@@ -37,6 +37,7 @@ publish_metrics() {
     printf "# TYPE dock_backup_last_run_success gauge\n"
     printf "dock_backup_last_run_success %s\n" "$result"
   } > "$tmp"
+  chmod 0644 "$tmp" || { rm -f "$tmp"; return 1; }
   mv -f "$tmp" "$METRICS_DIR/backup-status.prom"
 }
 
