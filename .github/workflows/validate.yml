@@ -56,6 +56,9 @@ jobs:
             caddy:2.10 \
             caddy validate --config /etc/caddy/Caddyfile
 
+      - name: Test backup metrics lifecycle
+        run: bash tests/backup-metrics.sh
+
       - name: Validate Prometheus configuration and rules
         run: |
           docker run --rm \
