@@ -1,0 +1,3 @@
+# Agent guidance
+
+Follow [Mad Mallard repository standards](https://github.com/drakeg/madmallard-repository-standards) and project-specific rules. Build, deploy in isolation, test, fix and repeat. Continue the highest-priority ready backlog item. Use reviewable PRs and respect required checks. Never remove persistent volumes, expose secrets, enable paid AI or schedule backups without verified recovery. Keep LAN management access restricted to trusted networks. Maintain sprint, backlog, release and README documentation. Keep badges within the bounded block; verify technologies against Compose and workflows, use dynamic status badges, and omit unverified versions/releases. Report actual test results and blockers.
