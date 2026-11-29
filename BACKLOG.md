@@ -1,0 +1,13 @@
+# Backlog
+
+| Priority | Task | Acceptance |
+|---|---|---|
+| P0 | Backup metrics reliability | Readable metrics and opt-in alerts; regression checks pass |
+| P0 | Isolated recovery drill | Restore database dumps and representative volumes without production writes |
+| P0 | Alert delivery | Verify firing and resolution through configured receiver |
+| P1 | First-run onboarding | Document secure administrator setup for each upstream service and test fresh install |
+| P1 | SMB pilot | Demo monitoring, incident tickets and recovery; validate demand with small IT teams/MSPs |
+| P2 | Release automation | Versioned release with passing CI and upgrade notes |
+| Deferred | PR-Agent | No paid AI or credentials until authorized |
+
+Commercial hypothesis: small IT teams and MSPs may pay for installation, configuration and recovery support rather than assembling separate tools. Validate willingness to pay before setting pricing; no customer validation is claimed.
