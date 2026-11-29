@@ -1,6 +1,10 @@
 # Docker Monitoring Infrastructure
 
-[![License](https://img.shields.io/github/license/drakeg/dock_monitoring)](https://github.com/drakeg/dock_monitoring/blob/main/LICENSE)
+<!-- madmallard-badges:start -->
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker)](https://docs.docker.com/compose/) [![Prometheus](https://img.shields.io/badge/Prometheus-monitoring-E6522C?logo=prometheus)](https://prometheus.io/) [![Grafana](https://img.shields.io/badge/Grafana-dashboards-F46800?logo=grafana)](https://grafana.com/) [![MariaDB](https://img.shields.io/badge/MariaDB-database-003545?logo=mariadb)](https://mariadb.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-database-4169E1?logo=postgresql)](https://postgresql.org/)
+
+[![CI](https://github.com/drakeg/dock_monitoring/actions/workflows/validate.yml/badge.svg)](https://github.com/drakeg/dock_monitoring/actions/workflows/validate.yml) [![License](https://img.shields.io/github/license/drakeg/dock_monitoring)](https://github.com/drakeg/dock_monitoring/blob/main/LICENSE) [![Issues](https://img.shields.io/github/issues/drakeg/dock_monitoring)](https://github.com/drakeg/dock_monitoring/issues) [![PRs](https://img.shields.io/github/issues-pr/drakeg/dock_monitoring)](https://github.com/drakeg/dock_monitoring/pulls)
+<!-- madmallard-badges:end -->
 
 
 A Docker Compose infrastructure, monitoring, management, and ticketing stack for Linux Docker hosts.
