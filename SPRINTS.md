@@ -3,7 +3,8 @@
 ## Current: reliable backup monitoring
 
 - Delivered on main: Restic backup verification, scheduling wrapper, freshness checks and Prometheus alert rules.
-- In progress: readable atomic metrics, consistent opt-in gating, regression tests.
+- Delivered on main: readable atomic metrics, consistent opt-in gating, shell regression tests (PR #63).
+- In progress: Prometheus alert-rule regression tests; isolated recovery drill.
 - Acceptance: success/failure metrics readable by Node Exporter; disabled monitoring produces no backup alerts; CI passes.
 - Release gate: isolated database and volume restore drill and verified alert delivery remain outstanding.
 
