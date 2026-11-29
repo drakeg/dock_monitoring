@@ -2,7 +2,7 @@ groups:
   - name: backup-recovery
     rules:
       - alert: DockBackupFailed
-        expr: dock_backup_last_run_success{job="node-exporter"} == 0
+        expr: (dock_backup_last_run_success{job="node-exporter"} == 0) and on (job, instance) (dock_backup_monitoring_enabled{job="node-exporter"} == 1)
         for: 2m
         labels:
           severity: critical
