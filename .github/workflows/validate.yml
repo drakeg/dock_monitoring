@@ -67,6 +67,14 @@ jobs:
             prom/prometheus:latest \
             check config /etc/prometheus/prometheus.yml
 
+      - name: Test Prometheus backup alert rules
+        run: |
+          docker run --rm \
+            -v "$PWD/prometheus:/etc/prometheus:ro" \
+            --workdir /etc/prometheus/tests \
+            --entrypoint /bin/promtool \
+            prom/prometheus:latest test rules backups.test.yml
+
       - name: Validate Alertmanager configuration
         run: |
           printf '%s' "$ALERTMANAGER_SMTP_PASSWORD" > /tmp/alertmanager-smtp-password
