@@ -182,15 +182,15 @@
     },
     {
       "name": "stale backup threshold",
-      "interval": "1h",
+      "interval": "1m",
       "input_series": [
         {
           "series": "dock_backup_monitoring_enabled{job=\"node-exporter\",instance=\"node-exporter:9100\"}",
-          "values": "1+0x34"
+          "values": "1+0x2040"
         },
         {
           "series": "dock_backup_last_success_timestamp_seconds{job=\"node-exporter\",instance=\"node-exporter:9100\"}",
-          "values": "0+0x32 118800 118800"
+          "values": "0+0x1979 118800+0x60"
         }
       ],
       "alert_rule_test": [
@@ -198,6 +198,28 @@
           "eval_time": "30h",
           "alertname": "DockBackupStale",
           "exp_alerts": []
+        },
+        {
+          "eval_time": "30h5m",
+          "alertname": "DockBackupStale",
+          "exp_alerts": []
+        },
+        {
+          "eval_time": "30h6m",
+          "alertname": "DockBackupStale",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "job": "node-exporter",
+                "instance": "node-exporter:9100",
+                "severity": "critical"
+              },
+              "exp_annotations": {
+                "summary": "Dock monitoring backup older than 30 hours",
+                "description": "No successful Restic backup has completed within 30 hours."
+              }
+            }
+          ]
         },
         {
           "eval_time": "32h",
