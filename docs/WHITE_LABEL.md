@@ -1,0 +1,13 @@
+# White-label MVP
+
+A single customer-controlled brand is a release acceptance criterion. Preserve existing monitoring engines and data. Customer-facing workflows must use one authenticated portal, with configurable company/product name, logo, colors, domain, support details, notifications and reports. Upstream administrative consoles remain restricted to trusted operators, not ordinary customers. Preserve required notices and attribution; do not remove upstream trademarks or assume redistribution rights. Review licenses, trademarks and supported APIs for the exact distributed versions before commercial packaging. Grafana, Uptime Kuma, Request Tracker, BookStack and Dockge require individual review; no paid white-label features are assumed.
+
+## Delivery sequence
+
+1. Persistent validated branding settings and authenticated administrator setup.
+2. Branded read-only monitoring dashboard using server-side Prometheus queries.
+3. Central permissions and service adapters for availability, tickets and documentation.
+4. Branded notifications, reports and status pages; upgrade and backup tests.
+5. Pilot with an SMB/MSP; verify no upstream branding leaks in ordinary workflows, while license notices remain accessible.
+
+No public exposure of administrative consoles or raw service credentials. One Compose deployment; no new paid dependencies. Multi-tenant MSP isolation is a separate security milestone, not implied by branding.
