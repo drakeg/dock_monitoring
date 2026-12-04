@@ -312,7 +312,7 @@ services:
       - label=disable
 
   grafana-dashboard-init:
-    image: alpine:3.24
+    image: alpine:3.25
     container_name: grafana-dashboard-init
     restart: "no"
     command:
