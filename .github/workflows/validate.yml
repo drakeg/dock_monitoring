@@ -56,6 +56,9 @@ jobs:
             caddy:2.10 \
             caddy validate --config /etc/caddy/Caddyfile
 
+      - name: Test branding profile validation
+        run: python3 -m unittest discover -s portal -p 'test_*.py'
+
       - name: Test backup metrics lifecycle
         run: bash tests/backup-metrics.sh
 
