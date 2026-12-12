@@ -11,7 +11,8 @@
 ## Next: unified white-label portal
 
 - Foundation: portable validated branding profile and documented acceptance criteria.
-- Next: persistent settings, secure first administrator setup and branded monitoring dashboard.
+- In progress: SQLite-backed branding and atomic local owner bootstrap with regression tests.
+- Next: authenticated GUI, database adapter options, branded monitoring dashboard and isolated Compose deployment.
 - Release requires customer-facing branding, upstream license review and recovery validation.
 
 ## Recovery and SMB pilot

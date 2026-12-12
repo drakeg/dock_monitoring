@@ -11,3 +11,7 @@ A single customer-controlled brand is a release acceptance criterion. Preserve e
 5. Pilot with an SMB/MSP; verify no upstream branding leaks in ordinary workflows, while license notices remain accessible.
 
 No public exposure of administrative consoles or raw service credentials. One Compose deployment; no new paid dependencies. Multi-tenant MSP isolation is a separate security milestone, not implied by branding.
+
+## Persistent foundation
+
+For isolated development, create a private directory and run `python3 portal/manage.py --database /private/path/portal.db create-owner owner`, then `python3 portal/manage.py --database /private/path/portal.db import-branding portal/branding.example.json`. Export with `export-branding`. These commands require trusted filesystem access. SQLite is the initial single-installation development backend; other database adapters and GUI administration remain pending. Do not expose this database or commands to untrusted users. Back up the database using SQLite-aware tooling before upgrades.
