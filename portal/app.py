@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from flask import Flask, request, session, redirect, url_for, render_template, abort
 from store import Store
+from monitoring import snapshot
 
 def create_app(database=None, secret=None):
     app = Flask(__name__)
@@ -48,7 +49,7 @@ def create_app(database=None, secret=None):
     def dashboard():
         if not session.get("owner"):
             return redirect(url_for("login"))
-        return page("dashboard")
+        return page("dashboard", metrics=snapshot())
 
     @app.route("/branding", methods=["GET", "POST"])
     def branding():
