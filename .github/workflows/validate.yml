@@ -57,7 +57,11 @@ jobs:
             caddy validate --config /etc/caddy/Caddyfile
 
       - name: Test branding profile validation
-        run: python3 -m unittest discover -s portal -p 'test_*.py'
+        run: |
+          python3 -m pip install -r portal/requirements.txt
+          python3 -m unittest discover -s portal -p 'test_*.py'
+          docker compose -f portal/compose.yml config --quiet
+          docker compose -f portal/compose.yml build
 
       - name: Test backup metrics lifecycle
         run: bash tests/backup-metrics.sh

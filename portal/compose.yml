@@ -1,0 +1,12 @@
+services:
+  portal:
+    build: .
+    ports:
+      - "${PORTAL_BIND:-127.0.0.1}:${PORTAL_PORT:-8090}:8080"
+    volumes:
+      - portal-data:/data
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+volumes:
+  portal-data:
