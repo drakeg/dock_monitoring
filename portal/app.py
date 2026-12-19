@@ -38,22 +38,25 @@ def create_app(database=None, secret=None):
     @app.route("/login", methods=["GET", "POST"])
     def login():
         if request.method == "POST":
+            if not store.reserve_login():
+                return page("login", error="Too many attempts. Try again in one minute."), 429, {"Retry-After": "60"}
             if store.authenticate(request.form.get("username"), request.form.get("password")):
+                store.revoke_session(session.get("owner"))
                 session.clear()
-                session["owner"] = True
+                session["owner"] = store.new_session()
                 return redirect(url_for("dashboard"))
             return page("login", error="Invalid credentials"), 401
         return page("login")
 
     @app.get("/")
     def dashboard():
-        if not session.get("owner"):
+        if not store.session_valid(session.get("owner")):
             return redirect(url_for("login"))
         return page("dashboard", metrics=snapshot())
 
     @app.route("/branding", methods=["GET", "POST"])
     def branding():
-        if not session.get("owner"):
+        if not store.session_valid(session.get("owner")):
             abort(403)
         if request.method == "POST":
             try:
@@ -65,6 +68,7 @@ def create_app(database=None, secret=None):
 
     @app.post("/logout")
     def logout():
+        store.revoke_session(session.get("owner"))
         session.clear()
         return redirect(url_for("login"))
 
