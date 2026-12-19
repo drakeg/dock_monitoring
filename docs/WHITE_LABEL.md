@@ -23,3 +23,7 @@ Run `docker compose -f portal/compose.yml up -d --build` then `docker compose -f
 ## Integrated monitoring preview
 
 Use `docker compose --profile portal up -d --build portal` to attach the portal to the existing monitoring network. Initialize the owner with `docker compose exec portal python manage.py --database /data/portal.db create-owner owner`. Keep the default loopback binding and use trusted HTTPS. The integrated portal uses a separate Compose-managed volume; do not assume it shares the standalone prototype database. Back up or migrate existing portal data explicitly before switching. The dashboard uses fixed read-only Prometheus queries; scrape reachability is not application availability. Missing data is not reported as healthy.
+
+## Session security
+
+Sessions expire after eight hours and logout revokes the server-side token. Existing prototype cookies require a fresh login. Login attempts are limited to ten per minute across the single installation, including successful attempts; this conservative global limit can temporarily deny legitimate login during abuse. Keep the portal behind trusted HTTPS and restricted network access. Distributed rate limiting and administrator recovery remain pending.
