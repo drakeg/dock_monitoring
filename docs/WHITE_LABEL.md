@@ -19,3 +19,7 @@ For isolated development, create a private directory and run `python3 portal/man
 ## Portal prototype
 
 Run `docker compose -f portal/compose.yml up -d --build` then `docker compose -f portal/compose.yml exec portal python manage.py --database /data/portal.db create-owner owner`. The port defaults to loopback 8090. Use a trusted HTTPS reverse proxy before signing in; secure session cookies are mandatory. Do not publish the raw HTTP port to a LAN or Internet. Branding is editable after login. The dashboard deliberately shows no fabricated monitoring data. This prototype is single-owner only; rate limiting, TLS integration, session revocation, role management and backup coverage are release gates.
+
+## Integrated monitoring preview
+
+Use `docker compose --profile portal up -d --build portal` to attach the portal to the existing monitoring network. Initialize the owner with `docker compose exec portal python manage.py --database /data/portal.db create-owner owner`. Keep the default loopback binding and use trusted HTTPS. The integrated portal uses a separate Compose-managed volume; do not assume it shares the standalone prototype database. Back up or migrate existing portal data explicitly before switching. The dashboard uses fixed read-only Prometheus queries; scrape reachability is not application availability. Missing data is not reported as healthy.

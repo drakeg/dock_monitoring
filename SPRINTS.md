@@ -12,7 +12,8 @@
 
 - Foundation: portable validated branding profile and documented acceptance criteria.
 - In progress: SQLite-backed branding and atomic local owner bootstrap with regression tests.
-- In progress: authenticated GUI, branding administration and isolated Compose prototype.
+- Delivered on main: authenticated GUI, branding administration and isolated Compose prototype (PR #69).
+- In progress: live Prometheus dashboard and opt-in integrated Compose deployment.
 - Next: HTTPS integration, login throttling, live Prometheus dashboard, roles and database portability.
 - Release requires customer-facing branding, upstream license review and recovery validation.
 
